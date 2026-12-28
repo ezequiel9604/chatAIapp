@@ -1,113 +1,144 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# chatAIapp
 
-# Getting Started
+A mobile chat app built with [React Native](https://reactnative.dev) and TypeScript, for Android and iOS.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+> **Status:** early development. The app currently shows a single "Hello, World!" screen that respects the device's safe areas and follows the system light/dark theme for the status bar. The chat features are not built yet.
 
-## Step 1: Start Metro
+## Tech stack
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+| Area | Tools |
+| --- | --- |
+| Framework | React Native 0.89, React 19 |
+| Language | TypeScript |
+| Layout | `react-native-safe-area-context` |
+| Bundler | Metro |
+| Testing | Jest, `react-test-renderer` |
+| Code quality | ESLint (`@react-native/eslint-config`), Prettier |
+| iOS dependencies | CocoaPods (through Bundler) |
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## Requirements
+
+- Node.js **22.11 or later**
+- A React Native development environment. Follow the official [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide.
+- **Android:** Android Studio, Android SDK and an emulator or a device. The app targets API 37 and needs API 24 (Android 7.0) or later.
+- **iOS (macOS only):** Xcode, Ruby 2.6.10 or later and Bundler.
+
+## Getting started
+
+### 1. Install dependencies
 
 ```sh
-# Using npm
-npm start
-
-# OR using Yarn
-yarn start
+npm install
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
+For iOS, also install the CocoaPods dependencies:
 
 ```sh
-# Using npm
+bundle install
+cd ios && bundle exec pod install && cd ..
+```
+
+Run `bundle exec pod install` again whenever you add or update a native dependency.
+
+### 2. Start Metro
+
+```sh
+npm start
+```
+
+### 3. Run the app
+
+With Metro running, open a second terminal and run:
+
+```sh
+# Android
 npm run android
 
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-New apps use Swift Package Manager (SPM) for iOS dependencies. `init` sets this up for you, so you do not need CocoaPods or `pod install`.
-
-```sh
-# Using npm
+# iOS
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-When you add or remove a native library, the next iOS build picks up the change. To refresh the Swift Package Manager setup by hand, run:
+You can also open the `android/` folder in Android Studio or `ios/chatAIapp.xcodeproj` in Xcode and run the app from there.
+
+Fast Refresh updates the app when you save a file. To reload it fully, press <kbd>R</kbd> twice on Android (or open the Dev Menu with <kbd>Ctrl</kbd> + <kbd>M</kbd>), or press <kbd>R</kbd> in the iOS Simulator.
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm start` | Starts the Metro dev server |
+| `npm run android` | Builds the app and runs it on Android |
+| `npm run ios` | Builds the app and runs it on iOS |
+| `npm test` | Runs the Jest tests |
+| `npm run lint` | Checks the code with ESLint |
+| `npm run ios:clear-prebuild-caches` | Deletes the React Native prebuild caches on macOS |
+
+## Project structure
+
+```
+chatAIapp/
+├── App.tsx                 # Root component (SafeAreaProvider, StatusBar, main screen)
+├── index.js                # Entry point: registers the app with AppRegistry
+├── app.json                # App name used for registration
+│
+├── assets/                 # Images, fonts and other static files
+├── components/             # Reusable UI components (message bubbles, inputs, ...)
+├── screens/                # App screens (chat, conversation list, settings, ...)
+├── store/                  # App state (conversations, messages, settings)
+├── utils/                  # Helpers and shared logic (formatting, API clients, ...)
+│
+├── __tests__/              # Jest tests
+│   └── App.test.tsx        # Checks that the app renders
+│
+├── android/                # Native Android project
+│   ├── app/
+│   │   ├── build.gradle
+│   │   └── src/main/
+│   │       ├── AndroidManifest.xml
+│   │       ├── java/com/chataiapp/   # MainActivity.kt, MainApplication.kt
+│   │       └── res/                  # Launcher icons, strings, styles
+│   ├── build.gradle
+│   ├── settings.gradle
+│   └── gradlew / gradlew.bat
+│
+├── ios/                    # Native iOS project
+│   ├── Podfile
+│   ├── chatAIapp/          # AppDelegate.swift, SceneDelegate.swift, Info.plist,
+│   │                       # LaunchScreen.storyboard, Images.xcassets
+│   └── chatAIapp.xcodeproj/
+│
+├── Gemfile                 # Ruby gems (CocoaPods) for iOS
+├── .bundle/config          # Bundler settings (installs gems to vendor/bundle)
+├── babel.config.js         # Babel config (@react-native/babel-preset)
+├── metro.config.js         # Metro bundler config
+├── jest.config.js          # Jest config (@react-native/jest-preset)
+├── tsconfig.json           # TypeScript config
+├── .eslintrc.js            # ESLint rules
+├── .prettierrc.js          # Prettier formatting rules
+├── .watchmanconfig         # Watchman file-watcher config
+└── package.json            # Dependencies and npm scripts
+```
+
+The `assets/`, `components/`, `screens/`, `store/` and `utils/` folders are set up for the chat features and are empty for now. Git does not track empty folders, so add a file to each (or a `.gitkeep`) before committing if you want them in the repository.
+
+### Environment variables
+
+Nothing reads environment variables yet. When you add secrets such as AI API keys, put them in a `.env` file at the project root. `.gitignore` excludes `.env` and `.env.*`, but keeps `.env.example`, so you can commit an example file that lists the variable names without their values.
+
+## Testing
 
 ```sh
-npx react-native spm update
+npm test
 ```
 
-If `init` printed a warning that the Swift Package Manager setup failed, run this command in the project folder, then try again:
+The test in `__tests__/App.test.tsx` renders `<App />` and checks that it renders without errors.
 
-```sh
-npx react-native spm add --deintegrate
-```
+## Troubleshooting
 
-#### Using CocoaPods instead
+If the app does not build or run, see the React Native [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
 
-To create a new app with CocoaPods, add `--skip-spm` to the `init` command:
+## Learn more
 
-```sh
-npx @react-native-community/cli@latest init MyApp --skip-spm
-```
-
-To switch an existing app from Swift Package Manager to CocoaPods, run:
-
-```sh
-npx react-native spm deinit
-bundle install
-cd ios && bundle exec pod install
-```
-
-With CocoaPods, run `bundle exec pod install` again each time you update your native dependencies. For more information, see the [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- [React Native documentation](https://reactnative.dev/docs/getting-started)
+- [TypeScript with React Native](https://reactnative.dev/docs/typescript)
+- [Fast Refresh](https://reactnative.dev/docs/fast-refresh)
