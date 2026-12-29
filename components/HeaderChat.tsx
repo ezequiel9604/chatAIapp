@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Image } from 'react-native';
 
 interface HeaderChatProps {
   modelName?: string;
@@ -11,12 +11,21 @@ function HeaderChat({ modelName = 'llama3.2' }: HeaderChatProps) {
     console.log('Plus button pressed');
   }
 
+  function handleConversationsPress() {
+    // Handle the conversations button press here
+    console.log('Conversations button pressed');
+  }
+
   return (
     <View style={styles.header}>
-      <TouchableOpacity style={styles.iconButton}>
-        {/* Custom two-line menu icon matching design */}
-        <View style={styles.menuIconLineLong} />
-        <View style={styles.menuIconLineShort} />
+      <TouchableOpacity
+        onPress={handleConversationsPress}
+        style={styles.iconButton}
+      >
+        <Image
+          source={require('../assets/icons/section_black.png')}
+          style={styles.iconButton}
+        />
       </TouchableOpacity>
 
       <View style={styles.headerTitleContainer}>
@@ -27,7 +36,10 @@ function HeaderChat({ modelName = 'llama3.2' }: HeaderChatProps) {
       </View>
 
       <TouchableOpacity onPress={handlePlusPress} style={styles.iconButton}>
-        <Text style={styles.plusIcon}>+</Text>
+        <Image
+          source={require('../assets/icons/plus_black.png')}
+          style={styles.iconButton}
+        />
       </TouchableOpacity>
     </View>
   );
@@ -56,13 +68,9 @@ const styles = StyleSheet.create({
   },
   iconButton: {
     padding: 4,
-    width: 32,
+    width: 24,
+    height: 24,
     alignItems: 'center',
-  },
-  plusIcon: {
-    fontSize: 24,
-    lineHeight: 24,
-    color: '#1C2B22',
   },
   menuIconLineLong: {
     width: 18,

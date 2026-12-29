@@ -1,12 +1,5 @@
-type MessagePart =
-  | { type: 'text'; content: string }
-  | { type: 'code'; language: string; content: string };
-
-interface Message {
-  id: string;
-  role: 'user' | 'assistant';
-  parts: MessagePart[];
-}
+import { Message } from '../types/messages';
+import { Conversation } from '../types/conversations';
 
 export const mockMessages: Message[] = [
   {
@@ -185,5 +178,44 @@ export const mockMessages: Message[] = [
           'El spread (...nums) crea una copia porque sort sí muta el array original.',
       },
     ],
+  },
+];
+
+export const mockConversations: Conversation[] = [
+  {
+    id: '1',
+    title: 'Arrays en TypeScript',
+    preview: 'Encadena un reduce después del filter.',
+    time: '11:59',
+  },
+  {
+    id: '2',
+    title: 'Correo para un cliente',
+    preview: 'Aquí tienes una versión más corta.',
+    time: '9:20',
+  },
+  {
+    id: '3',
+    title: 'Ideas para la cena',
+    preview: 'Con pollo y arroz puedes hacer un locrio.',
+    time: 'Ayer',
+  },
+  {
+    id: '4',
+    title: 'Índices en MongoDB',
+    preview: 'Un índice compuesto sirve para ese caso.',
+    time: 'Sábado',
+  },
+  {
+    id: '5',
+    title: 'Resumen de un artículo',
+    preview: 'El texto defiende tres ideas principales.',
+    time: 'Viernes',
+  },
+  {
+    id: '6',
+    title: 'Verbos en italiano',
+    preview: 'El passato prossimo se forma con dos partes.',
+    time: '22 dic',
   },
 ];

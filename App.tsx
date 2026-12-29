@@ -11,6 +11,7 @@ import {
 } from 'react-native-safe-area-context';
 import HeaderChat from './components/HeaderChat';
 import ChatScreen from './screens/ChatScreen';
+import ConversationsScreen from './screens/ConversationScreen';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -34,7 +35,8 @@ function AppContent() {
         marginBottom: safeAreaInsets.bottom,
       }}
     >
-      <ChatScreen />
+      {/* <ChatScreen /> */}
+      <ConversationsScreen />
     </View>
   );
 }

@@ -4,10 +4,15 @@ import {
   TextInput,
   TouchableOpacity,
   StyleSheet,
+  Image,
   Text,
 } from 'react-native';
 
-function FooterChat() {
+function FooterChat({
+  isNewConversationVisible,
+}: {
+  isNewConversationVisible: boolean;
+}) {
   const [inputText, setInputText] = useState('');
 
   function sendMessage() {
@@ -18,19 +23,35 @@ function FooterChat() {
 
   return (
     <View style={styles.footer}>
-      <View style={styles.inputContainer}>
-        <TextInput
-          style={styles.textInput}
-          placeholder="Escribe un mensaje"
-          placeholderTextColor="#8E9891"
-          value={inputText}
-          onChangeText={setInputText}
-          multiline
-        />
-        <TouchableOpacity style={styles.sendButton} onPress={sendMessage}>
-          <Text style={styles.sendIcon}>↑</Text>
+      {!isNewConversationVisible ? (
+        <View style={styles.inputContainer}>
+          <TextInput
+            style={styles.textInput}
+            placeholder="Escribe un mensaje"
+            placeholderTextColor="#8E9891"
+            value={inputText}
+            onChangeText={setInputText}
+            multiline
+          />
+          <TouchableOpacity style={styles.sendButton} onPress={sendMessage}>
+            <Image
+              source={require('../assets/icons/up_arrow_white.png')}
+              style={styles.sendIcon}
+            />
+          </TouchableOpacity>
+        </View>
+      ) : (
+        <TouchableOpacity
+          style={styles.newConversationButton}
+          activeOpacity={0.8}
+        >
+          <Image
+            source={require('../assets/icons/plus_black.png')}
+            style={styles.sendIcon}
+          />
+          <Text style={styles.newConversationText}>Nueva conversación</Text>
         </TouchableOpacity>
-      </View>
+      )}
     </View>
   );
 }
@@ -73,8 +94,22 @@ const styles = StyleSheet.create({
     marginLeft: 8,
   },
   sendIcon: {
-    fontSize: 20,
+    width: 20,
+    height: 20,
+    tintColor: '#FFFFFF',
+  },
+  newConversationButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#1F6846',
+    borderRadius: 26,
+    height: 52,
+    gap: 8,
+  },
+  newConversationText: {
     color: '#FFFFFF',
+    fontSize: 16,
     fontWeight: '600',
   },
 });

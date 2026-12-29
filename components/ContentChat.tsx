@@ -1,69 +1,74 @@
 import React from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import CodeBlock from './CodeBlock';
-import { mockMessages } from '../data/MockData';
+import WelcomeChat from './WelcomeChat';
+import { Message } from '../types/messages';
 
-function ChatList() {
-  const messages = mockMessages;
-
+function ContentChat({ messages }: { messages: Message[] }) {
   return (
     <ScrollView
       style={styles.chatArea}
       contentContainerStyle={styles.chatContent}
       showsVerticalScrollIndicator={false}
     >
-      {messages.map(message => (
-        <View key={message.id} style={styles.messageGroup}>
-          {message.role === 'user' ? (
-            <View style={styles.userBubbleWrapper}>
-              <View style={styles.userBubble}>
-                {message.parts.map((part, idx) => (
-                  <Text key={idx} style={styles.userText}>
-                    {part.type === 'text' ? part.content : ''}
-                  </Text>
-                ))}
-              </View>
-            </View>
-          ) : (
-            <View style={styles.assistantContainer}>
-              {message.parts.map((part, idx) => {
-                if (part.type === 'text') {
-                  return (
-                    <Text key={idx} style={styles.assistantText}>
-                      {part.content}
+      {messages.length === 0 ? (
+        <WelcomeChat />
+      ) : (
+        messages.length > 0 &&
+        messages.map(message => (
+          <View key={message.id} style={styles.messageGroup}>
+            {message.role === 'user' ? (
+              <View style={styles.userBubbleWrapper}>
+                <View style={styles.userBubble}>
+                  {message.parts.map((part, idx) => (
+                    <Text key={idx} style={styles.userText}>
+                      {part.type === 'text' ? part.content : ''}
                     </Text>
-                  );
-                }
-                if (part.type === 'code') {
-                  return (
-                    <CodeBlock
-                      key={idx}
-                      language={part.language}
-                      code={part.content}
-                    />
-                  );
-                }
-                return null;
-              })}
-            </View>
-          )}
-        </View>
-      ))}
+                  ))}
+                </View>
+              </View>
+            ) : (
+              <View style={styles.assistantContainer}>
+                {message.parts.map((part, idx) => {
+                  if (part.type === 'text') {
+                    return (
+                      <Text key={idx} style={styles.assistantText}>
+                        {part.content}
+                      </Text>
+                    );
+                  }
+                  if (part.type === 'code') {
+                    return (
+                      <CodeBlock
+                        key={idx}
+                        language={part.language}
+                        code={part.content}
+                      />
+                    );
+                  }
+                  return null;
+                })}
+              </View>
+            )}
+          </View>
+        ))
+      )}
     </ScrollView>
   );
 }
 
-export default ChatList;
+export default ContentChat;
 
 const styles = StyleSheet.create({
-  // Chat Area
   chatArea: {
     flex: 1,
   },
   chatContent: {
+    flexGrow: 1,
     paddingHorizontal: 20,
     paddingTop: 20,
     paddingBottom: 24,
+    backgroundColor: '#F8F8F7',
   },
   messageGroup: {
     marginBottom: 20,
