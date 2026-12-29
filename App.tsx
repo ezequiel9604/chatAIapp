@@ -1,9 +1,16 @@
-
-import { StatusBar, StyleSheet, Text, useColorScheme, View } from 'react-native';
+import {
+  StatusBar,
+  StyleSheet,
+  Text,
+  useColorScheme,
+  View,
+} from 'react-native';
 import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
+import HeaderChat from './components/HeaderChat';
+import ChatScreen from './screens/ChatScreen';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -20,12 +27,14 @@ function AppContent() {
   const safeAreaInsets = useSafeAreaInsets();
 
   return (
-    <View style={styles.container}>
-      <View>
-        <Text style={{ marginTop: safeAreaInsets.top, marginBottom: safeAreaInsets.bottom }}>
-          Hello, World!
-        </Text>
-      </View>
+    <View
+      style={{
+        ...styles.container,
+        marginTop: safeAreaInsets.top,
+        marginBottom: safeAreaInsets.bottom,
+      }}
+    >
+      <ChatScreen />
     </View>
   );
 }
