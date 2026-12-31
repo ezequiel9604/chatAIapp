@@ -1,20 +1,25 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import CodeBlock from './CodeBlock';
-import WelcomeChat from './WelcomeChat';
-import { Message } from '../types/messages';
+import CodeBlock from '../../components/CodeBlock';
+import { Message } from '../../types/messages';
 
-function ContentChat({ messages }: { messages: Message[] }) {
+function Content({ messages }: { messages: Message[] }) {
+  const scrollViewRef = useRef<any>(null);
+
+  useEffect(() => {
+    if (scrollViewRef.current) {
+      scrollViewRef.current.scrollToEnd({ animated: true });
+    }
+  }, [messages]);
+
   return (
     <ScrollView
+      ref={scrollViewRef}
       style={styles.chatArea}
       contentContainerStyle={styles.chatContent}
       showsVerticalScrollIndicator={false}
     >
-      {messages.length === 0 ? (
-        <WelcomeChat />
-      ) : (
-        messages.length > 0 &&
+      {messages.length > 0 &&
         messages.map(message => (
           <View key={message.id} style={styles.messageGroup}>
             {message.role === 'user' ? (
@@ -51,13 +56,12 @@ function ContentChat({ messages }: { messages: Message[] }) {
               </View>
             )}
           </View>
-        ))
-      )}
+        ))}
     </ScrollView>
   );
 }
 
-export default ContentChat;
+export default Content;
 
 const styles = StyleSheet.create({
   chatArea: {

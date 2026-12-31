@@ -1,11 +1,11 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Image } from 'react-native';
 
-interface HeaderChatProps {
+interface HeaderProps {
   modelName?: string;
 }
 
-function HeaderChat({ modelName = 'llama3.2' }: HeaderChatProps) {
+function Header({ modelName = 'llama3.2' }: HeaderProps) {
   function handlePlusPress() {
     // Handle the plus button press here
     console.log('Plus button pressed');
@@ -23,7 +23,7 @@ function HeaderChat({ modelName = 'llama3.2' }: HeaderChatProps) {
         style={styles.iconButton}
       >
         <Image
-          source={require('../assets/icons/section_black.png')}
+          source={require('../../assets/icons/section_black.png')}
           style={styles.iconButton}
         />
       </TouchableOpacity>
@@ -37,7 +37,7 @@ function HeaderChat({ modelName = 'llama3.2' }: HeaderChatProps) {
 
       <TouchableOpacity onPress={handlePlusPress} style={styles.iconButton}>
         <Image
-          source={require('../assets/icons/plus_black.png')}
+          source={require('../../assets/icons/plus_black.png')}
           style={styles.iconButton}
         />
       </TouchableOpacity>
@@ -45,7 +45,7 @@ function HeaderChat({ modelName = 'llama3.2' }: HeaderChatProps) {
   );
 }
 
-export default HeaderChat;
+export default Header;
 
 const styles = StyleSheet.create({
   safeArea: {

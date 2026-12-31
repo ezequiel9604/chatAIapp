@@ -2,7 +2,29 @@
 
 A mobile chat app built with [React Native](https://reactnative.dev) and TypeScript, for Android and iOS.
 
-> **Status:** early development. The app currently shows a single "Hello, World!" screen that respects the device's safe areas and follows the system light/dark theme for the status bar. The chat features are not built yet.
+> **Status:** early development. The chat, conversations and settings screens are built as UI only: they use mock data and local state, with no navigation, AI server connection or saved data yet.
+
+## Screens
+
+The interface text is in Spanish.
+
+| Screen | What it shows | Not working yet |
+| --- | --- | --- |
+| **Chat** (`screens/Chats`) | Mock messages with user bubbles, assistant text and code blocks, plus a message input | Sending only logs the text and clears the input. The header buttons only log. **Copiar** in code blocks changes its label but does not copy. |
+| **Conversations** (`screens/Conversations`) | A list of mock conversations with a search bar that filters by title and preview | Opening a conversation, the selection button and **Nueva conversación** |
+| **Settings** (`screens/Settings`) | Server URL and connection status, model selection (`llama3.2`, `qwen3`, `gemma3`) and instructions for the AI | **Probar conexión** always reports a connection, the back button does nothing, and changes are lost when the app restarts |
+
+`components/WelcomeChat.tsx` is a welcome view with suggested prompts for new chats. No screen uses it yet.
+
+### Switching screens
+
+There is no navigation yet, so `App.tsx` renders one screen at a time, currently Settings. To see another one, change which screen is uncommented in `AppContent`:
+
+```tsx
+{/* <ChatScreen /> */}
+{/* <ConversationsScreen /> */}
+<SettingsScreen />
+```
 
 ## Tech stack
 
@@ -77,15 +99,35 @@ Fast Refresh updates the app when you save a file. To reload it fully, press <kb
 
 ```
 chatAIapp/
-├── App.tsx                 # Root component (SafeAreaProvider, StatusBar, main screen)
+├── App.tsx                 # Root component (SafeAreaProvider, StatusBar, current screen)
 ├── index.js                # Entry point: registers the app with AppRegistry
 ├── app.json                # App name used for registration
 │
-├── assets/                 # Images, fonts and other static files
-├── components/             # Reusable UI components (message bubbles, inputs, ...)
-├── screens/                # App screens (chat, conversation list, settings, ...)
-├── store/                  # App state (conversations, messages, settings)
-├── utils/                  # Helpers and shared logic (formatting, API clients, ...)
+├── assets/
+│   └── icons/              # PNG icons used in headers, inputs and lists
+├── components/             # Components not tied to one screen
+│   ├── CodeBlock.tsx       # Code block with language label and copy button
+│   └── WelcomeChat.tsx     # Welcome view with suggested prompts (not used yet)
+├── data/
+│   └── MockData.ts         # Mock messages and conversations
+├── screens/                # One folder per screen, with its own components
+│   ├── Chats/
+│   │   ├── ChatScreen.tsx
+│   │   ├── Header.tsx      # Current model, conversations and new chat buttons
+│   │   ├── Content.tsx     # Message list
+│   │   └── Footer.tsx      # Message input, or the new conversation button
+│   ├── Conversations/
+│   │   ├── ConversationScreen.tsx
+│   │   ├── Header.tsx
+│   │   └── SearchBar.tsx
+│   └── Settings/
+│       ├── SettingScreen.tsx   # Also contains the AI instructions field
+│       ├── Header.tsx
+│       ├── ServerTest.tsx      # Server URL and connection status
+│       └── ModelSelection.tsx  # Model picker
+├── types/
+│   ├── conversations.ts    # Conversation type
+│   └── messages.ts         # Message and MessagePart types
 │
 ├── __tests__/              # Jest tests
 │   └── App.test.tsx        # Checks that the app renders
@@ -119,7 +161,7 @@ chatAIapp/
 └── package.json            # Dependencies and npm scripts
 ```
 
-The `assets/`, `components/`, `screens/`, `store/` and `utils/` folders are set up for the chat features and are empty for now. Git does not track empty folders, so add a file to each (or a `.gitkeep`) before committing if you want them in the repository.
+The Conversations screen reuses `screens/Chats/Footer.tsx` for its **Nueva conversación** button.
 
 ### Environment variables
 

@@ -8,7 +8,7 @@ import {
   Text,
 } from 'react-native';
 
-function FooterChat({
+function Footer({
   isNewConversationVisible,
 }: {
   isNewConversationVisible: boolean;
@@ -35,7 +35,7 @@ function FooterChat({
           />
           <TouchableOpacity style={styles.sendButton} onPress={sendMessage}>
             <Image
-              source={require('../assets/icons/up_arrow_white.png')}
+              source={require('../../assets/icons/up_arrow_white.png')}
               style={styles.sendIcon}
             />
           </TouchableOpacity>
@@ -46,7 +46,7 @@ function FooterChat({
           activeOpacity={0.8}
         >
           <Image
-            source={require('../assets/icons/plus_black.png')}
+            source={require('../../assets/icons/plus_black.png')}
             style={styles.sendIcon}
           />
           <Text style={styles.newConversationText}>Nueva conversación</Text>
@@ -56,7 +56,7 @@ function FooterChat({
   );
 }
 
-export default FooterChat;
+export default Footer;
 
 const styles = StyleSheet.create({
   footer: {

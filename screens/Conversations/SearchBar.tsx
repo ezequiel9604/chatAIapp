@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, TextInput, Image, StyleSheet } from 'react-native';
 
-function SearchBarConversation({
+function SearchBar({
   searchQuery,
   setSearchQuery,
 }: {
@@ -11,7 +11,7 @@ function SearchBarConversation({
   return (
     <View style={styles.searchContainer}>
       <Image
-        source={require('../assets/icons/search_black.png')}
+        source={require('../../assets/icons/search_black.png')}
         style={{ width: 20, height: 20 }}
       />
       <TextInput
@@ -25,7 +25,7 @@ function SearchBarConversation({
   );
 }
 
-export default SearchBarConversation;
+export default SearchBar;
 
 const styles = StyleSheet.create({
   searchContainer: {

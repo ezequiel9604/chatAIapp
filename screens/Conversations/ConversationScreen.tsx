@@ -8,10 +8,10 @@ import {
   StyleSheet,
   Platform,
 } from 'react-native';
-import FooterChat from '../components/FooterChat';
-import HeaderConversation from '../components/HeaderConversation';
-import SearchBarConversation from '../components/SearchBarConversation';
-import { mockConversations } from '../data/MockData';
+import FooterChat from '../Chats/Footer';
+import Header from './Header';
+import SearchBar from './SearchBar';
+import { mockConversations } from '../../data/MockData';
 
 interface ConversationsScreenProps {
   onSelectConversation?: (id: string) => void;
@@ -37,13 +37,10 @@ export default function ConversationsScreen({
     >
       <View style={styles.container}>
         {/* Header */}
-        <HeaderConversation />
+        <Header />
 
         {/* Search Bar */}
-        <SearchBarConversation
-          searchQuery={searchQuery}
-          setSearchQuery={setSearchQuery}
-        />
+        <SearchBar searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
 
         {/* Conversation List */}
         <ScrollView

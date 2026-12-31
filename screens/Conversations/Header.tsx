@@ -1,13 +1,13 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, Image, StyleSheet } from 'react-native';
 
-function HeaderConversation() {
+function Header() {
   return (
     <View style={styles.header}>
       <Text style={styles.headerTitle}>Conversaciones</Text>
       <TouchableOpacity style={styles.filterButton} activeOpacity={0.6}>
         <Image
-          source={require('../assets/icons/selection_black.png')}
+          source={require('../../assets/icons/selection_black.png')}
           style={{ width: 20, height: 20 }}
         />
       </TouchableOpacity>
@@ -15,7 +15,7 @@ function HeaderConversation() {
   );
 }
 
-export default HeaderConversation;
+export default Header;
 
 const styles = StyleSheet.create({
   header: {
